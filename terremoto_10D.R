@@ -98,9 +98,9 @@ showtext_opts(dpi = 300)
 title_font <- "Oswald"
 body_font <- "Nunito"
 
-title <- glue("<span style='font-family:{title_font};font-size:15pt;'>**Sismo en Venezuela (10-12-2026)**</span><br>")
+title <- glue("<span style='font-family:{title_font};font-size:15pt;'>**Sismo en Venezuela (10-12-2026) 4.6 Mw**</span><br>")
 st <- glue("{title}<span style='color:#197176;'></span>")
-cap <- c("")
+cap <- c("@programandoenR")
 
 # 3. Cargar y procesar Datos Geográficos
 map <- read_sf('Municipios_Venezuela.shp')
@@ -121,6 +121,67 @@ puntos_terremoto <- data.frame(
 # Convertir a objeto espacial sf únicamente para la base del mapa y las etiquetas
 puntos_sf <- st_as_sf(puntos_terremoto, coords = c("long", "lat"), crs = 4326)
 puntos_sf <- st_transform(puntos_sf, crs = st_crs(dataNew))
+
+
+A <- ggplot() +
+  # Base y máscara oscura
+  geom_sf(data = dataNew, aes(fill = N), show.legend = FALSE, linewidth = 0.05) +
+  geom_sf(data = dataNew, fill = "black", alpha = 0.6, color = "white", linewidth = 0.05) +
+  
+  # Ondas expansivas y epicentro
+  geom_point(data = puntos_terremoto, aes(x = long, y = lat), color = "red", size = 45, alpha = 0.08) +
+  geom_point(data = puntos_terremoto, aes(x = long, y = lat), color = "red", size = 22, alpha = 0.15) +
+  geom_point(data = puntos_terremoto, aes(x = long, y = lat), color = "red", size = 2) +
+  
+  geom_label_repel(
+    data = puntos_sf,
+    aes(label = nombre, geometry = geometry),
+    stat = "sf_coordinates",
+    min.segment.length = 0,
+    segment.color = "red",
+    segment.size = 0.4,
+    box.padding = 0.6,
+    point.padding = 0.2,
+    label.padding = 0.18,
+    force = 2,
+    nudge_y = 1.5,
+    direction = "both",
+    color = "black",
+    fill = "white",
+    fontface = "bold",
+    size = 2.5,
+    max.overlaps = Inf
+  ) +
+  
+  coord_sf(crs = 4326, clip = "off") +
+  labs(x = NULL, y = NULL, caption = cap, title = st) +
+  theme_minimal(base_size = 10, base_family = body_font) +
+  theme(
+    axis.text = element_blank(),
+    panel.grid.major = element_blank(),
+    panel.grid.minor = element_blank(),
+    plot.margin = margin(5, 30, 5, 5),
+    plot.title.position = "panel",
+    plot.title = element_textbox_simple(
+      colour = text_col, hjust = 0.5, halign = 0.5, vjust = 1,
+      margin = margin(b = 15, t = 10), family = body_font, maxwidth = 0.9
+    ),
+    plot.caption.position = "plot",
+    legend.position = "none",
+    plot.background = element_rect(fill = bg_col, colour = bg_col),
+    panel.background = element_rect(fill = bg_col, colour = bg_col),
+    plot.caption = element_textbox_simple(
+      colour = text_col, hjust = 0, halign = 0,
+      margin = margin(t = 10), family = body_font
+    )
+  )
+
+# 5. Renderizar y guardar
+A
+ggsave("mapa_sismo.png", A, width = 8, height = 6, dpi = 300, bg = bg_col)
+
+
+
 
 # 4. Construcción del Mapa Final
 A <- ggplot() +
