@@ -13,6 +13,11 @@ library(tigris)
 library(sf)
 library(tidycensus) 
 
+# Cargar fuentes de letra
+
+font_add_google("Fira Sans","fira")
+showtext_auto()
+
 #Cargar capas de parroquías de CCS 
 
 capa <- st_read("CB04_PARROQUIA.shp", quiet = TRUE)
