@@ -12,4 +12,3 @@ library(tidycensus)
 library(tigris)
 library(sf)
 library(tidycensus) 
-
