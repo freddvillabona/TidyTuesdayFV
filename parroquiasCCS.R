@@ -13,7 +13,7 @@ library(tigris)
 library(sf)
 library(tidycensus) 
 
-#caegar capas de parroquias de CCS 
+#Cargar capas de parroquías de CCS 
 
 capa <- st_read("CB04_PARROQUIA.shp", quiet = TRUE)
 
