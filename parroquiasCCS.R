@@ -25,4 +25,65 @@ capa <- st_read("CB04_PARROQUIA.shp", quiet = TRUE)
 ggplot(capa) +
   geom_sf()
 
+puntos_terremoto <- data.frame(
+  nombre = "Hora 17:21",
+  lat = 10.674,
+  long = -66.751)
+
+puntos_sf <- st_as_sf(puntos_terremoto, coords = c("long", "lat"), crs = 4326)
+# Ya no se necesita st_transform: ambas capas están en 4326
+
+
+A <- ggplot() +
+  geom_sf(data = capa, fill = "#5B6475", color = "white", linewidth = 0.1) +
+  
+  # Ondas y epicentro
+  geom_sf(data = puntos_sf, color = "red", size = 30, alpha = 0.10) +
+  #  geom_sf(data = puntos_sf, color = "red", size = 15, alpha = 0.20) +
+  #  geom_sf(data = puntos_sf, color = "red", size = 2.5) +
+  
+  coord_sf(crs = 4326,   xlim = c(-67.3, -65.9),   # ajusta según tu capa
+           ylim = c(10.3, 11.0),   ) +
+  # sube el límite norte para que quepa el halo
+  labs(title = "Sismo en Venezuela", x = NULL, y = NULL) +
+  theme_void() +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold", size = 15),
+    plot.background = element_rect(fill = "#FFFFFF", color = NA),
+    plot.margin = margin(10, 10, 10, 10)
+  ) 
+
+
+A
+
+A <- ggplot() +
+  geom_sf(data = capa, fill = "#5B6475", color = "white", linewidth = 0.1) +
+  
+  # Ondas y epicentro
+  geom_sf(data = puntos_sf, color = "red", size = 3, alpha = 0.10) +
+#  geom_sf(data = puntos_sf, color = "red", size = 15, alpha = 0.20) +
+ # geom_sf(data = puntos_sf, color = "red", size = 2.5) +
+  
+ # geom_label_repel(
+    data = puntos_sf,
+ #   aes(label = nombre, geometry = geometry),
+#    stat = "sf_coordinates",
+#    nudge_y = 1.5,
+#    min.segment.length = 0,
+#    segment.color = "red",
+#    size = 3,
+#    fontface = "bold"
+#  ) +
+  
+  coord_sf(crs = 4326) +
+  labs(title = "Sismo en Venezuela", x = NULL, y = NULL) +
+  theme_void() +
+  theme(
+    plot.title = element_text(hjust = 0.5, face = "bold", size = 15),
+    plot.background = element_rect(fill = "#FFFFFF", color = NA),
+    plot.margin = margin(10, 10, 10, 10)
+  )
+
+
+
 
