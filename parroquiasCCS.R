@@ -56,11 +56,12 @@ A <- ggplot() +
 
 A
 
+
 A <- ggplot() +
   geom_sf(data = capa, fill = "#5B6475", color = "white", linewidth = 0.1) +
   
   # Ondas y epicentro
-  geom_sf(data = puntos_sf, color = "red", size = 3, alpha = 0.10) +
+  geom_sf(data = puntos_sf, color = "red", size = .1, alpha = 0.10) +
 #  geom_sf(data = puntos_sf, color = "red", size = 15, alpha = 0.20) +
  # geom_sf(data = puntos_sf, color = "red", size = 2.5) +
   
@@ -84,6 +85,6 @@ A <- ggplot() +
     plot.margin = margin(10, 10, 10, 10)
   )
 
-
+A
 
 
