@@ -50,7 +50,7 @@ A <- ggplot() +
   geom_sf(data = puntos_sf, color = "red", size = 15, alpha = 0.30, fill= NA) +
   geom_sf(data = puntos_sf, color = "red", size = 25, alpha= 0.10, fill= NA) +
   coord_sf(crs = 4326,   xlim = c(-67.3, -65.9),   # ajusta según tu capa
-           ylim = c(10.3, 11.0),   ) +
+           ylim = c(10, 11.0),   ) +
   # sube el límite norte para que quepa el halo
   labs(title = "Sismo en Venezuela", x = NULL, y = NULL) +
   theme_void() +
