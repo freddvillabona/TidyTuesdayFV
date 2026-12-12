@@ -24,3 +24,5 @@ capa <- st_read("CB04_PARROQUIA.shp", quiet = TRUE)
 
 ggplot(capa) +
   geom_sf()
+
+

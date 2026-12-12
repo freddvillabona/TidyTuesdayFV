@@ -16,7 +16,7 @@ map <- st_transform(map, 4326)
 dataNew <- map %>% mutate(N = 1)
 
 puntos_terremoto <- data.frame(
-  nombre = "Sismo (10 Diciembre) 17:21",
+  nombre = "Hora 17:21",
   lat = 10.674,
   long = -66.751
 )
