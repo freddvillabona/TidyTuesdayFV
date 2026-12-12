@@ -1,5 +1,5 @@
 #libraries
-
+{
 library(tidyverse) 
 library(sf)
 library(readxl)
@@ -11,8 +11,10 @@ library(tmaptools)
 library(tidycensus)
 library(tigris)
 library(sf)
-library(tidycensus) 
-
+library(tidycensus)
+library(sysfonts)
+library(showtext)
+}
 # Cargar fuentes de letra
 
 font_add_google("Fira Sans","fira")
@@ -21,6 +23,11 @@ showtext_auto()
 #Cargar capas de parroquías de CCS 
 
 capa <- st_read("CB04_PARROQUIA.shp", quiet = TRUE)
+
+capa$NOMBRE <- gsub("PARROQUIA", "", capa$NOMBRE, fixed = TRUE)
+
+
+
 
 ggplot(capa) +
   geom_sf()
@@ -35,13 +42,13 @@ puntos_sf <- st_as_sf(puntos_terremoto, coords = c("long", "lat"), crs = 4326)
 
 
 A <- ggplot() +
-  geom_sf(data = capa, fill = "#5B6475", color = "white", linewidth = 0.1) +
-  
+  geom_sf(data = capa, fill = "#5B6475", color = "white", linewidth = 0.01) +
+  geom_sf_label(data = capa, aes(label = NOMBRE),size = 3, fill = alpha("white", 0.7), label.size = 0) +
+
   # Ondas y epicentro
-  geom_sf(data = puntos_sf, color = "red", size = 30, alpha = 0.10) +
-  #  geom_sf(data = puntos_sf, color = "red", size = 15, alpha = 0.20) +
-  #  geom_sf(data = puntos_sf, color = "red", size = 2.5) +
-  
+  geom_sf(data = puntos_sf, color = "red", size = 1, alpha = 1) +
+  geom_sf(data = puntos_sf, color = "red", size = 15, alpha = 0.30, fill= NA) +
+  geom_sf(data = puntos_sf, color = "red", size = 25, alpha= 0.10, fill= NA) +
   coord_sf(crs = 4326,   xlim = c(-67.3, -65.9),   # ajusta según tu capa
            ylim = c(10.3, 11.0),   ) +
   # sube el límite norte para que quepa el halo
