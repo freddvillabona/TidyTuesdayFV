@@ -38,14 +38,16 @@ puntos_sf <- st_as_sf(puntos_terremoto, coords = c("long", "lat"), crs = 4326)
 # Ya no se necesita st_transform: ambas capas están en 4326
 
 library(png)
+library(jpeg)
+
 library(grid)
 
 logo <- readJPEG("eu.jpg")
 
-p + annotation_custom(
+A + annotation_custom(
   rasterGrob(logo,
-             x = unit(0.97, "npc"), y = unit(0.03, "npc"),
-             width = unit(0.12, "npc"),
+             x = unit(0.97, "npc"), y = unit(0.01, "npc"),
+             width = unit(0.01, "npc"),
              hjust = 1, vjust = 0)
 )
 
