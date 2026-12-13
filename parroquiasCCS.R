@@ -37,9 +37,22 @@ puntos_terremoto <- data.frame(
 puntos_sf <- st_as_sf(puntos_terremoto, coords = c("long", "lat"), crs = 4326)
 # Ya no se necesita st_transform: ambas capas están en 4326
 
+library(png)
+library(grid)
+
+logo <- readJPEG("eu.jpg")
+
+p + annotation_custom(
+  rasterGrob(logo,
+             x = unit(0.97, "npc"), y = unit(0.03, "npc"),
+             width = unit(0.12, "npc"),
+             hjust = 1, vjust = 0)
+)
+
+
 A <- ggplot() +
   geom_sf(data = capa, fill = "#5B6475", color = "white", linewidth = 0.01) +
-  geom_sf_label(data = capa, aes(label = NOMBRE),size = 3, fill = alpha("white", 0.7), label.size = 0, family="fira") +
+ # geom_sf_label(data = capa, aes(label = MUNICIPI0),size = 3, fill = alpha("white", 0.7), label.size = 0, family="fira") +
 
   # Ondas y epicentro
   geom_sf(data = puntos_sf, color = "red", size = 1, alpha = 1) +
@@ -48,9 +61,9 @@ A <- ggplot() +
   coord_sf(crs = 4326,   xlim = c(-67.3, -65.9),   # ajusta según tu capa
            ylim = c(10, 10.80),   ) +
   # sube el límite norte para que quepa el halo
-  labs(title = "Sismo en Venezuela", x = NULL, y = NULL,
-    subtitle = "4.6 Mw | 17:21-21:21:00 UTC | 10,70° N, 66,69° O",
-    caption = "El Universal") +
+  labs(title = "Sismo en Venezuela 10-12-2026", x = NULL, y = NULL,
+    subtitle = "4.6 Mw | 17:21 Hora local - 21:21:00 UTC | 10,70° N, 66,69° O",
+    caption = "\nEl Universal") +
   theme_void() +
   theme(
     plot.title = element_text(hjust = 0, face = "bold", size = 45, family = "fira"),
