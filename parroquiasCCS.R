@@ -56,25 +56,31 @@ A <- ggplot() +
   geom_sf(data = capa, aes(fill = KM2), color = "white", linewidth = 0.01) +
   scale_fill_gradient(low = "#E4E7EE", high = "#1B2233", trans = "log10", na.value = "grey85", name = "Habitantes") +
   scale_fill_gradient(low = "#E4E7EE", high = "#1B2233", trans = "log10", na.value = "grey85", name = "Habitantes", labels = scales::label_number(big.mark = ".", decimal.mark = ","), breaks = c(10, 100, 1000)) +
+  guides(fill = guide_colorbar(title.position = "top", title.hjust = 0.5)) +
   # Ondas y epicentro
   geom_sf(data = puntos_sf, color = "red", size = 1, alpha = 1) +
+  coord_sf(crs = 4326) +
   #geom_sf(data = puntos_sf, color = "red", size = 15, alpha = 0.30, fill= NA) +
   #geom_sf(data = puntos_sf, color = "red", size = 25, alpha= 0.10, fill= NA) +
-  coord_sf(crs = 4326,   xlim = c(-67.3, -65.9),   # ajusta según tu capa
-           ylim = c(10, 10.80),   ) +
+  #coord_sf(crs = 4326,   xlim = c(-67.3, -65.9),   # ajusta según tu capa
+  #         ylim = c(10, 10.80),   ) +
   # sube el límite norte para que quepa el halo
   labs(title = "Sismo en Venezuela 10-12-2026", x = NULL, y = NULL,
     subtitle = "\n4.6 Mw | 17:21 Hora local - 21:21:00 UTC | 10,70° N, 66,69° O",
     caption = "\nEL UNIVERSAL") +
   theme_void() +
   theme(
+    legend.position = "bottom",
+    legend.key.width = unit(4, "cm"),
+    legend.key.height = unit(0.6, "cm"),
+    legend.title = element_text(face = "bold", size = 20, family = "fira"),
+    legend.text = element_text(size = 18, family = "fira"),
     plot.title = element_text(hjust = 0, face = "bold", size = 45, family = "fira"),
     plot.subtitle = element_text(hjust = 0, face = "bold", size = 20, family = "fira"),
     plot.caption = element_text(hjust = 1, face = "bold", size = 20, family = "fira"),
     plot.background = element_rect(fill = "#FFFFFF", color = NA),
     plot.margin = margin(10, 10, 10, 10)
   ) 
-
 A
 
 
