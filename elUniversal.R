@@ -53,18 +53,14 @@ A + annotation_custom(
 
 A <- ggplot() +
   geom_sf(data = capa, fill = "#5B6475", color = "white", linewidth = 0.01) +
- # geom_sf_label(data = capa, aes(label = MUNICIPI0),size = 3, fill = alpha("white", 0.7), label.size = 0, family="fira") +
   geom_sf(data = capa, aes(fill = KM2), color = "white", linewidth = 0.01) +
   scale_fill_gradient(low = "#E4E7EE", high = "#1B2233", trans = "log10", na.value = "grey85", name = "Habitantes", labels = scales::label_number(big.mark = ".", decimal.mark = ","), breaks = c(10, 100, 1000)) +
   guides(fill = guide_colorbar(title.position = "top", title.hjust = 0.5)) +
+
   # Ondas y epicentro
   geom_sf(data = puntos_sf, color = "red", size = 1, alpha = 1) +
   coord_sf(crs = 4326) +
-  #geom_sf(data = puntos_sf, color = "red", size = 15, alpha = 0.30, fill= NA) +
-  #geom_sf(data = puntos_sf, color = "red", size = 25, alpha= 0.10, fill= NA) +
-  #coord_sf(crs = 4326,   xlim = c(-67.3, -65.9),   # ajusta según tu capa
-  #         ylim = c(10, 10.80),   ) +
-  # sube el límite norte para que quepa el halo
+
   labs(title = "Sismo en Venezuela 10-12-2026", x = NULL, y = NULL,
     subtitle = "\n4.6 Mw | 17:21 Hora local - 21:21:00 UTC | 10,70° N, 66,69° O",
     caption = "\nEL UNIVERSAL") +
