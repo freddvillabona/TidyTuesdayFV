@@ -50,6 +50,9 @@ A + annotation_custom(
              hjust = 1, vjust = 0)
 )
 
+A
+
+
 
 A <- ggplot() +
   geom_sf(data = capa, fill = "#5B6475", color = "white", linewidth = 0.01) +
@@ -61,7 +64,7 @@ A <- ggplot() +
   geom_sf(data = puntos_sf, color = "red", size = 1, alpha = 1) +
   coord_sf(crs = 4326) +
 
-  labs(title = "Sismo en Venezuela 10-12-2026", x = NULL, y = NULL,
+  labs(title = "PARROQUÍAS DE REGIÓN CAPITAL DE VENEZUELA", x = NULL, y = NULL,
     subtitle = "\n4.6 Mw | 17:21 Hora local - 21:21:00 UTC | 10,70° N, 66,69° O",
     caption = "\nEL UNIVERSAL") +
   theme_void() +
@@ -80,6 +83,7 @@ legend.text = element_text(size = 14, family = "fira"),
   ) 
 A
 
+
 A <- ggplot() +
   geom_sf(data = capa, aes(fill = KM2), color = "white", linewidth = 0.01) +
   scale_fill_gradient(
@@ -91,8 +95,8 @@ A <- ggplot() +
   guides(fill = guide_colorbar(title.position = "top", title.hjust = 0.5)) +
   geom_sf(data = puntos_sf, color = "red", size = 1, alpha = 1) +
   coord_sf(crs = 4326) +
-  labs(title = "Sismo en Venezuela 10-12-2026", x = NULL, y = NULL,
-       subtitle = "\n4.6 Mw | 17:21 Hora local - 21:21:00 UTC | 10,70° N, 66,69° O",
+  labs(title = "PARROQUÍAS DE CARACAS", x = NULL, y = NULL,
+       subtitle = "\nZonas más pobladas de la región capital",
        caption = "\nEL UNIVERSAL") +
   theme_void() +
   theme(
