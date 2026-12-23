@@ -88,7 +88,7 @@ A <- ggplot() +
   geom_sf(data = capa, aes(fill = KM2), color = "white", linewidth = 0.01) +
   scale_fill_gradient(
     low = "#E4E7EE", high = "#1B2233", trans = "log10", na.value = "grey85",
-    name = "Habitantes",
+    name = "Km",
     labels = scales::label_number(big.mark = ".", decimal.mark = ","),
     breaks = c(10, 100, 1000)
   ) +
@@ -96,15 +96,15 @@ A <- ggplot() +
   geom_sf(data = puntos_sf, color = "red", size = 1, alpha = 1) +
   coord_sf(crs = 4326) +
   labs(title = "PARROQUÍAS DE CARACAS", x = NULL, y = NULL,
-       subtitle = "\nZonas más pobladas de la región capital",
-       caption = "\nEL UNIVERSAL") +
+       subtitle = "Parroquías más extensas de la región\n",
+       caption = "\n@programandoenr") +
   theme_void() +
   theme(
     legend.position = "bottom",
     legend.key.width = unit(1, "cm"),
     legend.key.height = unit(1, "cm"),
-    legend.title = element_text(face = "bold", size = 16, family = "fira"),
-    legend.text = element_text(size = 14, family = "fira"),
+    legend.title = element_text(face = "bold", size = 20, family = "fira"),
+    legend.text = element_text(size = 16, family = "fira"),
     plot.title = element_text(hjust = 0, face = "bold", size = 45, family = "fira"),
     plot.subtitle = element_text(hjust = 0, face = "bold", size = 20, family = "fira"),
     plot.caption = element_text(hjust = 1, face = "bold", size = 20, family = "fira"),
